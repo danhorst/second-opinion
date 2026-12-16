@@ -224,7 +224,7 @@ Select one with `--provider` or `$SECOND_OPINION_PROVIDER`.
 
 `codex-default` and `antigravity-default` are unknown-model markers, not model identities. Codex prefers reported session model metadata and falls back to the requested name or its default marker. Antigravity forced names reflect the requested model without independently verified output metadata. Neither establishes that the reviewer differs from the author. Claude uses model usage metadata when available and falls back to a requested name or `claude-default` if it is absent.
 
-Ollama and the optional parsed findings envelope remain planned. See the [repository review](docs/reviews/2026-11-13.md) and its [hardening follow-up](docs/reviews/2026-11-13-hardening.md) for remaining gaps and verification limits.
+Ollama remains planned. See the [repository review](docs/reviews/2026-11-13.md) and its [hardening follow-up](docs/reviews/2026-11-13-hardening.md) for remaining gaps and verification limits.
 
 ## Local material isolation
 

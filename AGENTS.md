@@ -27,6 +27,11 @@ Cover behavior, and name what you cannot cover.
 - Do not mock the provider boundary to reach a coverage number.
 - Anything genuinely untestable is named in this file. An untested path nobody wrote down is a bug waiting for a user to find it.
 
+Codex spec reconciliation and real-binary verification against codex-cli 0.169.0-alpha.11.1
+are recorded in `docs/reviews/2026-11-17-codex-specs.md`. The positive control and all
+three cold checks passed; both provenance probes returned `codex-default`, which does
+not certify reviewer model identity. Complete harness-global isolation remains unproved.
+
 Current verification evidence and limits are recorded in `docs/reviews/2026-11-13-hardening.md`:
 Codex and Antigravity passed the positive control and relative/absolute-path cold checks on
 2026-11-13. Claude's stronger invocation could not be certified because OAuth expired;

@@ -97,7 +97,8 @@ type chatResponse struct {
 	Model   string `json:"model"`
 	Choices []struct {
 		Message struct {
-			Content      string            `json:"content"`
+			Role         string            `json:"role"`
+			Content      *string           `json:"content"`
 			ToolCalls    []json.RawMessage `json:"tool_calls"`
 			FunctionCall json.RawMessage   `json:"function_call"`
 		} `json:"message"`
@@ -204,12 +205,20 @@ func (p *Provider) Review(ctx context.Context, req provider.Request) (*provider.
 		}
 	}
 
+	first := decoded.Choices[0]
+	if first.Message.Content == nil || (first.Message.Role != "" && first.Message.Role != "assistant") {
+		return nil, errors.New("openai-compatible: first choice lacks assistant text")
+	}
+	if first.FinishReason == "length" || first.FinishReason == "content_filter" {
+		return nil, fmt.Errorf("openai-compatible: incomplete review (%s)", first.FinishReason)
+	}
+
 	model := decoded.Model
 	if model == "" {
 		model = unknownModelMarker
 	}
 	return &provider.Result{
-		Findings: decoded.Choices[0].Message.Content,
+		Findings: *first.Message.Content,
 		Provenance: provider.Provenance{
 			Provider:     providerName,
 			Model:        model,
