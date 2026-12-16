@@ -66,9 +66,6 @@ context: |
     different model of the same family is a valid reviewer. At minimum, findings must carry
     reviewer provenance (provider, model, prompt version) so a violation is detectable after
     the fact.
-  - Whether to add an optional parsed findings view. The CLI and stateless MCP gateway
-    already preserve authoritative raw text with provenance; MCP does not depend on
-    the pending parser proposal. Parsed views require their own compatibility decision.
 
   ## External dependencies
 
