@@ -58,6 +58,25 @@ class ReleaseChecks(unittest.TestCase):
         self.commit("different")
         self.guard()  # diverged
 
+    def test_merge_below_tip_blocks_both_gates(self):
+        self.git("switch", "-c", "feature")
+        self.commit("feature")
+        self.git("switch", "main")
+        self.git("merge", "--no-ff", "feature", "-m", "merge")
+        self.commit("later")
+        self.git("push", "origin", "main")
+        self.assertIn("merge commit", self.guard().stderr)
+        self.git("tag", "v1.0.0")
+        self.assertIn("merge commit", self.guard("publish").stderr)
+
+    def test_shallow_history_blocks_both_gates(self):
+        shallow = self.root / "shallow"
+        self.git("clone", "--depth=1", self.remote.as_uri(), str(shallow))
+        self.repo = shallow
+        self.assertIn("full history", self.guard().stderr)
+        self.git("tag", "v1.0.0")
+        self.assertIn("full history", self.guard("publish").stderr)
+
     def test_existing_tags_and_invalid_versions(self):
         self.guard(tag="v1.0.0;echo nope")
         self.git("tag", "v1.0.0")

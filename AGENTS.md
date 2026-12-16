@@ -97,6 +97,13 @@ observations, not proof of filesystem denial. No live endpoint certification was
 - [ ] OpenAI-compatible endpoint certification — implemented; configured endpoint verification remains required.
 - [ ] `ollama` adapter (the planned `gemini` adapter was dropped: Google deprecated the Gemini CLI in favor of Antigravity, which the roster already carries).
 
+## Git history
+
+Keep main linear. Default to `gh pr merge --squash` after CI passes. Use
+`--rebase` to retain separate commits. Never use `--merge` or merge main
+into a feature branch. Rebase feature branches and update main with
+`git pull --ff-only`. Never force-push main during normal development.
+
 ## Release
 
 `packaging/homebrew/second-opinion.rb.in` is the canonical formula template;

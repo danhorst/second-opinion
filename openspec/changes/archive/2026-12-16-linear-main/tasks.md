@@ -1,0 +1,2 @@
+- [x] Linearize main, verify release trees and configure GitHub.
+- [x] Document the workflow, test both release gates and sync specs.

@@ -1,0 +1,1 @@
+GitHub rejects merge commits on main, including direct pushes. Allow squash and rebase for PRs. Release checks inspect full fetched main history and fail on shallow clones. This avoids relying on individual Git settings. The reviewer and its cold context are unchanged.

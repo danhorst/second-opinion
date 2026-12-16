@@ -6,7 +6,6 @@ Ensure published versions are validated main history and preserve immutable tags
 
 ## Requirements
 
-
 ### Requirement: Main-only release preparation
 Release tooling SHALL reject any branch other than main, any dirty working tree, any HEAD different from freshly fetched origin/main, and any pre-existing version tag before modifying files or creating refs. Release commit and tag SHALL be pushed atomically without force.
 
@@ -24,3 +23,14 @@ The publishing workflow SHALL validate the requested tag syntax, verify checkout
 #### Scenario: Off-main tag
 - **WHEN** a tag points at a commit absent from main history
 - **THEN** publication fails before release or tap changes
+
+### Requirement: Linear main history
+Main SHALL accept only linear history. Release preparation and publication SHALL reject shallow repositories and merge commits reachable from fetched main.
+
+#### Scenario: Merge commit in history
+- **WHEN** a merge is an ancestor of main despite the GitHub rule
+- **THEN** both release gates fail even if the tip has a single parent
+
+#### Scenario: Shallow checkout
+- **WHEN** history is incomplete in a shallow repository
+- **THEN** both gates require a full checkout

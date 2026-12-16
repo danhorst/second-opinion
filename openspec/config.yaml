@@ -43,6 +43,7 @@ context: |
 
   ## Release policy
 
+  Keep main linear. Squash or rebase PRs after CI passes. Never create merge commits.
   Release only from clean main matching freshly fetched origin/main, after merging and CI.
   Publish main/tag atomically; workflow must independently verify main ancestry.
   Published tags are immutable. A release request never authorizes skipping the merge.
