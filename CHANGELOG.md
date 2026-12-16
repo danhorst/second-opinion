@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-16
+
 ### Fixed
 
 - Reject missing, non-assistant, truncated, or filtered OpenAI-compatible responses while accepting explicit empty findings.
