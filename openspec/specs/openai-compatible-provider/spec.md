@@ -79,3 +79,14 @@ The adapter SHALL advertise `local-material-only`. Its review content SHALL cons
 #### Scenario: Tool request with findings
 - **WHEN** a response includes findings text and a tool or function call
 - **THEN** the review fails without executing the request or returning findings
+
+### Requirement: Distinguish empty findings from incomplete responses
+The first choice MUST contain string message content. An omitted role is compatible with text-only endpoints. A nonempty role other than assistant, a length limit, or content filtering SHALL fail the review.
+
+#### Scenario: Empty completed review
+- **WHEN** the assistant returns an explicit empty string with finish reason `stop`
+- **THEN** the review succeeds with empty findings
+
+#### Scenario: Incomplete response
+- **WHEN** the first message has missing or null content, reports a non-assistant role, or the choice ends with `length` or `content_filter`
+- **THEN** the adapter returns an error without findings

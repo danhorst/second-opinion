@@ -169,15 +169,35 @@ func TestReviewBoundsDiagnostics(t *testing.T) {
 	}
 }
 
-func TestReviewRejectsMalformedSuccess(t *testing.T) {
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte(`{"choices":[]}`))
-	}))
-	defer server.Close()
-
-	res, err := New(WithBaseURL(server.URL), WithAPIKey("key"), WithModel("model"), WithHTTPClient(server.Client())).Review(context.Background(), provider.Request{Prompt: "p", Material: "m"})
-	if err == nil || res != nil {
-		t.Errorf("malformed success: result=%+v error=%v", res, err)
+func TestReviewCompletionBoundary(t *testing.T) {
+	for _, tc := range []struct {
+		name, choices string
+		complete      bool
+	}{
+		{"no choices", `[]`, false},
+		{"missing message", `[{}]`, false},
+		{"missing content", `[{"message":{}}]`, false},
+		{"null content", `[{"message":{"content":null}}]`, false},
+		{"wrong role", `[{"message":{"role":"user","content":"echo"}}]`, false},
+		{"truncated", `[{"message":{"content":"partial"},"finish_reason":"length"}]`, false},
+		{"filtered", `[{"message":{"content":""},"finish_reason":"content_filter"}]`, false},
+		{"no findings", `[{"message":{"content":""},"finish_reason":"stop"}]`, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				w.Write([]byte(`{"choices":` + tc.choices + `}`))
+			}))
+			defer server.Close()
+			p := New(WithBaseURL(server.URL), WithAPIKey("key"), WithModel("model"), WithHTTPClient(server.Client()))
+			res, err := p.Review(context.Background(), provider.Request{Prompt: "p", Material: "m"})
+			if tc.complete {
+				if err != nil || res == nil || res.Findings != "" {
+					t.Errorf("empty review: result=%+v error=%v", res, err)
+				}
+			} else if err == nil || res != nil {
+				t.Errorf("malformed success: result=%+v error=%v", res, err)
+			}
+		})
 	}
 }
 
